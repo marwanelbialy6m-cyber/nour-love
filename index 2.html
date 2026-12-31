@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسالة مخصوص لنور ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;display:flex;align-items:center;justify-content:center;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#ffe8f0,#f3a9c4);color:#7d2448}
+.wrap{width:min(100%,680px);text-align:center}
+.card{background:#ffffffed;border-radius:26px;padding:28px 18px;box-shadow:0 18px 50px #91365335}
+h1{color:#b52e65;margin:0 0 8px;font-size:clamp(25px,6vw,36px)}
+.subtitle{color:#a14b6b;margin:0 0 18px}
+.envelope-area{padding:12px 0}
+.envelope{display:block;position:relative;width:260px;height:175px;max-width:85vw;margin:0 auto;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.env-back{position:absolute;inset:18px 0 0;background:#f5a5c2;border-radius:12px;overflow:hidden}
+.env-back:before,.env-back:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-back:before{left:0;border-width:0 0 135px 130px;border-color:transparent transparent #ed83aa transparent}
+.env-back:after{right:0;border-width:0 130px 135px 0;border-color:transparent transparent #e978a2 transparent}
+.env-flap{position:absolute;top:18px;left:0;width:0;height:0;z-index:3;border-left:130px solid transparent;border-right:130px solid transparent;border-top:92px solid #f8c0d3;transform-origin:top;transition:transform .45s ease}
+.env-front{position:absolute;bottom:0;left:0;width:0;height:0;z-index:4;border-left:130px solid #f6a8c3;border-right:130px solid #ed8bad;border-top:78px solid transparent}
+.seal{position:absolute;z-index:5;left:50%;top:92px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:#c52d69;color:white;display:grid;place-items:center;font-size:23px;transition:opacity .2s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.tap{font-size:14px;color:#a44b6b;margin-top:10px}
+#letter{display:none;text-align:right;line-height:2.05;margin-top:24px;animation:appear .6s ease both}
+#letter.show{display:block}
+#letter h2{text-align:center;color:#b52e65;font-size:25px;margin:0 0 16px}
+#letter p{margin:0 0 13px}
+.closing{text-align:center;font-weight:bold;color:#b52e65;margin-top:20px!important;font-size:19px}
+.heart{position:fixed;bottom:-30px;color:#e75d91;opacity:.55;pointer-events:none;animation:floatUp linear forwards;z-index:0}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.footer{margin-top:18px;font-size:13px;color:#a14b6b}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <h1>رسالة مخصوص لنور ❤️</h1>
+    <p class="subtitle">في رسالة صغيرة معمولة مخصوص ليكي 💗</p>
+    <div class="envelope-area">
+      <button type="button" class="envelope" id="envelope" aria-label="افتحي الرسالة" aria-expanded="false">
+        <span class="env-back"></span><span class="env-flap"></span><span class="env-front"></span><span class="seal">♥</span>
+      </button>
+      <div class="tap" id="tap">اضغطي على الظرف وافتحي رسالتك 💌</div>
+    </div>
+    <section id="letter" aria-live="polite">
+      <h2>إلى نور… يا أجمل حاجة ❤️</h2>
+      <p>يا نور، يمكن الكلام مهما كان حلو مش هيقدر يوصف مكانتك عندي، بس حبيت أعملك حاجة بسيطة تفكرك قد إيه إنتِ غالية.</p>
+      <p>وجودك بيخلّي الأيام أحلى، وتفاصيلك الصغيرة ليها مكان كبير في قلبي. بحب ضحكتك، وطريقتك، وكل حاجة بتميزك.</p>
+      <p>أتمنى دايمًا أشوفك مبسوطة، وتفضلي محاطة بكل الحب والفرحة اللي تستاهليهم. ومهما عدّى وقت، تفضلي عارفة إنك شخص مميز جدًا عندي.</p>
+      <p>دي رسالة صغيرة، بس وراها مشاعر كتير وكلام أكتر من اللي ممكن يتكتب. ❤️</p>
+      <p class="closing">Forever Yours ♾️❤️</p>
+    </section>
+  </section>
+  <div class="footer">اتعملت بكل الحب لنور 💗</div>
+</main>
+<script>
+(function(){
+  const button = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const tap = document.getElementById('tap');
+  button.addEventListener('click', function(){
+    const isOpen = button.classList.toggle('open');
+    letter.classList.toggle('show', isOpen);
+    button.setAttribute('aria-expanded', String(isOpen));
+    tap.textContent = isOpen ? 'اضغطي على الظرف لإغلاق الرسالة' : 'اضغطي على الظرف وافتحي رسالتك 💌';
+    if(isOpen){ setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'nearest'}),100); }
+  });
+  function addHeart(){
+    const heart=document.createElement('span');
+    heart.className='heart'; heart.textContent=Math.random()>.5?'♥':'♡';
+    heart.style.left=(Math.random()*100)+'vw';
+    heart.style.fontSize=(14+Math.random()*18)+'px';
+    heart.style.animationDuration=(7+Math.random()*6)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),14000);
+  }
+  setInterval(addHeart,700);
+})();
+</script>
+</body>
+</html>
